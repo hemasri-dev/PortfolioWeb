@@ -1,0 +1,179 @@
+.certificates {
+  background: transparent;
+  padding: 100px 0;
+}
+
+.timeline {
+  position: relative;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 40px 0;
+}
+
+/* The vertical line */
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 20px;
+  height: 100%;
+  width: 2px;
+  background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 50px;
+  padding-left: 70px;
+  animation: fadeUp 0.6s ease forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+/* The glowing dot */
+.timeline-dot {
+  position: absolute;
+  left: 11px;
+  top: 25px;
+  width: 20px;
+  height: 20px;
+  background: var(--bg-primary-solid);
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+  z-index: 1;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.timeline-item:hover .timeline-dot {
+  background: var(--accent);
+  transform: scale(1.3);
+  box-shadow: 0 0 20px var(--accent);
+}
+
+/* The Card */
+.certificate-card {
+  position: relative;
+  background: var(--bg-primary);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  padding: 2.5rem 2.5rem;
+  border-radius: 16px;
+  transition: all 0.4s ease;
+}
+
+/* The solid part of the arrow pointing to the timeline dot */
+.certificate-card::before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: 25px;
+  width: 16px;
+  height: 16px;
+  background: var(--bg-primary-solid);
+  border-left: 1px solid rgba(56, 189, 248, 0.1);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.1);
+  transform: rotate(45deg);
+  transition: all 0.4s ease;
+}
+
+.timeline-item:hover .certificate-card {
+  transform: translateX(10px);
+  border-color: var(--accent);
+  box-shadow: 0 15px 35px -10px rgba(56, 189, 248, 0.25);
+}
+
+.timeline-item:hover .certificate-card::before {
+  border-color: var(--accent);
+}
+
+.certificate-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.award-icon {
+  font-size: 38px;
+  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.4));
+  transition: transform 0.3s ease;
+}
+
+.timeline-item:hover .award-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.date-badge {
+  background: rgba(56, 189, 248, 0.1);
+  color: var(--accent);
+  padding: 6px 16px;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+.certificate-title {
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.certificate-issuer {
+  color: var(--accent);
+  font-size: 1.05rem;
+  margin-bottom: 20px;
+  font-family: inherit;
+  opacity: 0.9;
+}
+
+.certificate-description p {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .timeline::before {
+    left: 15px;
+  }
+  .timeline-dot {
+    left: 6px;
+    width: 18px;
+    height: 18px;
+  }
+  .timeline-item {
+    padding-left: 45px;
+  }
+  .certificate-card {
+    padding: 1.5rem;
+  }
+  .certificate-title {
+    font-size: 1.3rem;
+  }
+  .award-icon {
+    font-size: 32px;
+  }
+}
